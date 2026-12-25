@@ -53,4 +53,15 @@ public class SolicitudController {
         solicitud.cambiarEstado(datos.estado());
         return repositorio.save(solicitud);
     }
+
+        @GetMapping("/pendientes")
+    public int contarPendientes() {
+        int total = 0;
+        for (Solicitud solicitud : repositorio.findAll()) {
+                        if (!"CERRADA".equals(solicitud.getEstado())) {
+                total++;
+            }
+        }
+        return total;
+    }
 }
