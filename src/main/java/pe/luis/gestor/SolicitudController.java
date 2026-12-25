@@ -29,9 +29,18 @@ public class SolicitudController {
         return repositorio.findAll();
     }
 
-    @PostMapping
+        @PostMapping
     public Solicitud registrar(@RequestBody NuevaSolicitud datos) {
+        validar(datos.titulo(), 100, "título");
+        validar(datos.descripcion(), 255, "descripción");
         return repositorio.save(new Solicitud(datos.titulo(), datos.descripcion()));
+    }
+
+    private void validar(String texto, int maximo, String campo) {
+        if (texto == null || texto.isBlank() || texto.length() > maximo) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Revisa el campo " + campo);
+        }
     }
 
     @PatchMapping("/{id}/estado")
