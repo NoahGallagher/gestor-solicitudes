@@ -25,4 +25,7 @@ public class Solicitud {
     public String getTitulo() { return titulo; }
     public String getDescripcion() { return descripcion; }
     public String getEstado() { return estado; }
+        public void cambiarEstado(String estado) {
+        this.estado = estado;
+    }
 }
