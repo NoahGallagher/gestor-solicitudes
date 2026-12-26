@@ -2,6 +2,10 @@
 
 Sistema web para registrar y dar seguimiento a solicitudes internas. Usa IA para sugerir su categoría y prioridad.
 
+**Demo:** https://gestor-solicitudes-afjz.onrender.com (puede tardar un minuto en despertar)
+
+En la nube usa PostgreSQL y Docker; en local usa H2.
+
 ## Funciones
 - Registro y listado de solicitudes desde un panel web.
 - Cambio de estado: nueva, en proceso, observada y cerrada.
