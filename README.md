@@ -1,20 +1,26 @@
-# Gestor de solicitudes
+# Gestor de solicitudes con IA
 
-API REST para registrar y consultar solicitudes internas de una empresa. Proyecto en desarrollo.
+Sistema web para registrar y dar seguimiento a solicitudes internas. Usa IA para sugerir su categoría y prioridad.
+
+## Funciones
+- Registro y listado de solicitudes desde un panel web.
+- Cambio de estado: nueva, en proceso, observada y cerrada.
+- Clasificación automática con Gemini.
+- Validación de datos.
+- Pruebas automáticas.
 
 ## Tecnologías
-Java 21, Spring Boot, Spring Data JPA, H2 y Maven.
+Java 21, Spring Boot, Spring Data JPA, H2, HTML, CSS, JavaScript y Maven.
 
-## Funciona hoy
-- `POST /api/solicitudes`: registra una solicitud.
-- `GET /api/solicitudes`: lista las solicitudes.
-- Los datos se conservan al reiniciar.
-
-## Cómo ejecutarlo (Windows)
+## Ejecución (Windows PowerShell)
+Para usar la IA se necesita una clave propia de Gemini; sin ella las solicitudes quedan sin clasificar.
 ```
+$env:GEMINI_API_KEY="tu_clave"
 .\mvnw.cmd spring-boot:run
 ```
-Luego abrir http://localhost:8080/api/solicitudes
+Abrir http://localhost:8080
 
-## Próximos pasos
-Cambio de estados, validaciones, pruebas, clasificación con IA y despliegue en la nube.
+## Pruebas
+```
+.\mvnw.cmd test
+```
