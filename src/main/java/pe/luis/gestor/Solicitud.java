@@ -28,4 +28,15 @@ public class Solicitud {
         public void cambiarEstado(String estado) {
         this.estado = estado;
     }
+
+        private String categoria;
+    private String prioridad;
+
+    public void clasificar(String categoria, String prioridad) {
+        this.categoria = categoria;
+        this.prioridad = prioridad;
+    }
+
+    public String getCategoria() { return categoria; }
+    public String getPrioridad() { return prioridad; }
 }

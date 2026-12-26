@@ -11,7 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 // Usa una base temporal para no tocar tus datos
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:pruebas")
+@SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:pruebas", "GEMINI_API_KEY="})
 @AutoConfigureMockMvc
 class GestorSolicitudesApplicationTests {
 

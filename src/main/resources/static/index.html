@@ -41,7 +41,8 @@ async function cargar() {
     const tarjeta = document.createElement('div');
     tarjeta.className = 'tarjeta';
     const texto = document.createElement('p');
-    texto.textContent = '#' + s.id + ' ' + s.titulo + ': ' + s.descripcion;
+        texto.textContent = '#' + s.id + ' ' + s.titulo + ': ' + s.descripcion
+      + ' | ' + (s.categoria || 'SIN_CLASIFICAR') + ' | ' + (s.prioridad || 'SIN_CLASIFICAR');
     const selector = document.createElement('select');
     for (const e of ESTADOS) selector.add(new Option(e, e));
     selector.value = s.estado;
@@ -54,7 +55,10 @@ async function cargar() {
 
 formulario.onsubmit = async (evento) => {
   evento.preventDefault();
+  const boton = formulario.querySelector('button');
+  boton.disabled = true;
   await enviar(URL_API, 'POST', { titulo: titulo.value, descripcion: descripcion.value });
+  boton.disabled = false;
   formulario.reset();
 };
 

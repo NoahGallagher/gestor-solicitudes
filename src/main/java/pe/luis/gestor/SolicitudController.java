@@ -19,9 +19,11 @@ public class SolicitudController {
             List.of("NUEVA", "EN_PROCESO", "OBSERVADA", "CERRADA");
 
     private final SolicitudRepository repositorio;
+    private final Clasificador clasificador;
 
-    public SolicitudController(SolicitudRepository repositorio) {
+    public SolicitudController(SolicitudRepository repositorio, Clasificador clasificador) {
         this.repositorio = repositorio;
+        this.clasificador = clasificador;
     }
 
     @GetMapping
@@ -29,11 +31,25 @@ public class SolicitudController {
         return repositorio.findAll();
     }
 
-        @PostMapping
+    @GetMapping("/pendientes")
+    public int contarPendientes() {
+        int total = 0;
+        for (Solicitud solicitud : repositorio.findAll()) {
+            if (!"CERRADA".equals(solicitud.getEstado())) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    @PostMapping
     public Solicitud registrar(@RequestBody NuevaSolicitud datos) {
         validar(datos.titulo(), 100, "título");
         validar(datos.descripcion(), 255, "descripción");
-        return repositorio.save(new Solicitud(datos.titulo(), datos.descripcion()));
+        Solicitud nueva = new Solicitud(datos.titulo(), datos.descripcion());
+        Clasificador.Resultado r = clasificador.clasificar(datos.titulo(), datos.descripcion());
+        nueva.clasificar(r.categoria(), r.prioridad());
+        return repositorio.save(nueva);
     }
 
     private void validar(String texto, int maximo, String campo) {
@@ -52,16 +68,5 @@ public class SolicitudController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe"));
         solicitud.cambiarEstado(datos.estado());
         return repositorio.save(solicitud);
-    }
-
-        @GetMapping("/pendientes")
-    public int contarPendientes() {
-        int total = 0;
-        for (Solicitud solicitud : repositorio.findAll()) {
-                        if (!"CERRADA".equals(solicitud.getEstado())) {
-                total++;
-            }
-        }
-        return total;
     }
 }
